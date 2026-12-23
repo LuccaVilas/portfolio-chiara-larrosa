@@ -25,7 +25,8 @@ export function Portfolio({ t }: { t: Dictionary }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        // Un "<" dentro de los datos podría cerrar la etiqueta script.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
       />
       <SiteHeader t={t} />
       <main id="contenido">

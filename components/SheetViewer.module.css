@@ -1,0 +1,57 @@
+.viewer {
+  border-top: 1px solid var(--line);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1rem clamp(2rem, 6vw, 7rem);
+  align-items: end;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.intro p {
+  max-width: 34rem;
+  color: var(--ink-soft);
+}
+
+.tabs {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs button {
+  flex: none;
+  padding-block: 0.75rem;
+  color: var(--ink-soft);
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.tabs button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 56rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tabs {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+}

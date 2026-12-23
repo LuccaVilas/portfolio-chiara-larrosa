@@ -1,0 +1,179 @@
+@property --cut {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 46%;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  animation: sweep 1.9s 2.1s var(--ease-in-out) backwards;
+}
+
+.stage[data-moved="true"] {
+  animation: none;
+}
+
+@keyframes sweep {
+  from {
+    --cut: 100%;
+  }
+}
+
+.drawing,
+.render,
+.render img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.render {
+  clip-path: inset(0 0 0 var(--cut));
+}
+
+.render img {
+  object-fit: cover;
+}
+
+/* Dibujo */
+
+.drawing {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linejoin: round;
+  mask-image: linear-gradient(to right, transparent, #000 16%);
+}
+
+.drawing path {
+  vector-effect: non-scaling-stroke;
+}
+
+.outlines {
+  stroke-width: 1.5;
+}
+
+.details {
+  stroke-width: 1;
+}
+
+.surroundings {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.outlines path,
+.details path,
+.surroundings path {
+  stroke-dasharray: 1;
+  animation: draw 1.3s calc(var(--order) * 45ms + var(--start, 0ms)) var(--ease-in-out) backwards;
+}
+
+.details {
+  --start: 700ms;
+}
+
+.surroundings {
+  --start: 300ms;
+}
+
+.stone,
+.fence {
+  stroke-width: 0.75;
+  stroke: var(--ink-soft);
+}
+
+.stone {
+  stroke-dasharray: 60;
+  --length: 60;
+  animation: draw 1.4s 0.9s var(--ease-in-out) backwards;
+}
+
+.fence {
+  stroke-dasharray: 310;
+  --length: 310;
+  animation: draw 1.4s 1s var(--ease-in-out) backwards;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--length, 1);
+  }
+}
+
+/* Corte */
+
+.line {
+  position: absolute;
+  inset-block: 0;
+  left: var(--cut);
+  width: 1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.mark {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: 3rem;
+  max-width: none;
+  translate: -50% 0;
+  fill: var(--accent);
+  stroke: #fff;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: scale 0.3s var(--ease);
+}
+
+.mark circle {
+  stroke: none;
+}
+
+.range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+/* Un pulgar de 2 px hace que el valor siga al puntero sin desfasaje. */
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 2px;
+  height: 100%;
+}
+
+.range::-moz-range-thumb {
+  width: 2px;
+  height: 100%;
+  border: 0;
+}
+
+.range:hover + .line .mark {
+  scale: 1.1;
+}
+
+.range:focus-visible + .line .mark {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+@media (max-width: 56rem) {
+  .stage {
+    aspect-ratio: 1.15;
+  }
+
+  .drawing {
+    mask-image: none;
+  }
+}

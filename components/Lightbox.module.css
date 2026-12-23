@@ -1,0 +1,52 @@
+.lightbox {
+  width: fit-content;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  color: var(--paper);
+  background: none;
+  border: 0;
+}
+
+.lightbox::backdrop {
+  background: rgb(24 27 30 / 0.94);
+}
+
+.lightbox[open],
+.lightbox[open]::backdrop {
+  animation: appear 0.35s var(--ease);
+}
+
+.image {
+  width: min(100vw, (100dvh - 5rem) * var(--ratio));
+  max-width: none;
+  height: auto;
+  animation: appear 0.35s var(--ease);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.bar {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+}
+
+.bar p {
+  margin-right: auto;
+}
+
+.bar button {
+  padding-block: 0.625rem;
+}
+
+.bar button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}

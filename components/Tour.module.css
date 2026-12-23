@@ -1,0 +1,115 @@
+.tour {
+  display: grid;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  padding-left: var(--gutter);
+  border-top: 1px solid var(--line);
+}
+
+.aside {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100svh;
+  padding-block: clamp(1.75rem, 5vh, 3.5rem) 1.75rem;
+}
+
+.intro p {
+  max-width: 26rem;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.rooms {
+  display: grid;
+  gap: clamp(4rem, 14vh, 9rem);
+  padding-block: clamp(1.75rem, 5vh, 3.5rem) clamp(5rem, 16vh, 10rem);
+}
+
+.room {
+  scroll-margin-top: clamp(1.75rem, 5vh, 3.5rem);
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.picture img {
+  width: 100%;
+  height: auto;
+  transition: scale 1.2s var(--ease);
+}
+
+.picture:hover img {
+  scale: 1.025;
+}
+
+.caption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding: 1.125rem var(--gutter) 0 0;
+}
+
+.size {
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  max-width: 32rem;
+  color: var(--ink-soft);
+}
+
+/* Cada imagen se descubre al entrar en pantalla, sin JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .picture {
+      animation: uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+
+@keyframes uncover {
+  from {
+    clip-path: inset(0 0 0 38%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (max-width: 56rem) {
+  .tour {
+    display: block;
+    padding-left: 0;
+  }
+
+  .aside {
+    display: contents;
+  }
+
+  .intro {
+    padding: 3rem var(--gutter) 1.5rem;
+  }
+
+  .rooms {
+    gap: 3.5rem;
+    padding-block: 1.5rem 4rem;
+  }
+
+  .room {
+    scroll-margin-top: calc(40svh + 1.5rem);
+  }
+
+  .caption {
+    padding-inline: var(--gutter);
+  }
+}

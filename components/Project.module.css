@@ -1,0 +1,43 @@
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem clamp(2rem, 6vw, 7rem);
+}
+
+.facade {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.facts div {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.facts dt {
+  color: var(--ink-soft);
+}
+
+.facts dd {
+  max-width: 16rem;
+  font-weight: 500;
+}
+
+@media (max-width: 56rem) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
